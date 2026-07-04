@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yasemin'e</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#0b0b1e,#2b124c,#5a1f42);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.stars span{
+position:absolute;
+display:block;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2;}
+to{opacity:1;}
+}
+
+.login,.content{
+width:90%;
+max-width:700px;
+padding:40px;
+border-radius:25px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(255,255,255,.15);
+text-align:center;
+}
+
+.content{
+display:none;
+animation:fade 2s;
+overflow-y:auto;
+max-height:90vh;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.95);}
+to{opacity:1;transform:scale(1);}
+}
+
+h1{
+font-family:"Cormorant Garamond",serif;
+font-size:55px;
+margin-bottom:15px;
+color:#ffd6e8;
+}
+
+h2{
+font-size:24px;
+margin-bottom:20px;
+font-weight:300;
+}
+
+input{
+width:80%;
+padding:15px;
+border:none;
+border-radius:40px;
+font-size:18px;
+text-align:center;
+margin-top:20px;
+}
+
+button{
+margin-top:20px;
+padding:14px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:#ff5f95;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ff2d75;
+transform:scale(1.05);
+}
+
+.poem{
+margin-top:30px;
+font-size:22px;
+line-height:2;
+font-family:"Cormorant Garamond",serif;
+white-space:pre-line;
+color:#fff7fb;
+}
+
+.flowers{
+font-size:40px;
+margin:20px;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+.signature{
+margin-top:40px;
+font-size:24px;
+color:#ffd4e8;
+font-family:"Cormorant Garamond",serif;
+}
+
+.heart{
+position:fixed;
+color:#ff7aa8;
+font-size:25px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-50px);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="login" id="login">
+
+<h1>🌷 Yasemin 🌸</h1>
+
+<h2>Kalbine açılan kapının bir anahtarı var...</h2>
+
+<input id="password" placeholder="İsmini yaz ❤️">
+
+<br>
+
+<button onclick="check()">Kalbimi Aç</button>
+
+</div>
+
+<div class="content" id="content">
+
+<div class="flowers">🌷 🌸 🤍 🌸 🌷</div>
+
+<h1>Canım Yasemin</h1>
+
+<div class="poem">
+
+Adın Kokuyor Gece
+
+Bir yaprak dökülür içimden, sessizce sana kavuşur,
+Dünya durur da sanki zaman sadece sende konuşur.
+
+Gözlerin bir ömrün en güzel, en berrak sabahı,
+Seni sevmek, bu hayatın en zarif, en masum günahı.
+
+Gecenin göğsüne nakış gibi işlenir adın,
+Rüzgar esse, senden bir parça taşır kanadın.
+
+Bir yasemin beyazı zarafetiyle sardın ömrümü,
+Seninle anladım ben kalbimin çiçek sürdüğünü.
+
+Ruhumun en kuytu sokağında parlayan bir nursun,
+Varsın tüm dünya sussun, kalbin kalbimde vursun.
+
+Ne geçmiş kalır senden öte, ne gelecek acıtır,
+Senin varlığın, bu canın tek sığınağı, tek tacıdır.
+
+Sonsuz bir gökyüzüysem,
+Sendir içimdeki en parlak yıldız.
+
+Biz seninle iki ayrı beden,
+Ama tek bir masalız.
+
+🤍
+
+</div>
+
+<div class="signature">
+Sonsuza kadar seni seven biri...
+❤️
+</div>
+
+</div>
+
+<script>
+
+for(let i=0;i<120;i++){
+let star=document.createElement("span");
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+star.style.animationDelay=Math.random()*4+"s";
+document.querySelector(".stars").appendChild(star);
+}
+
+function check(){
+
+let pass=document.getElementById("password").value.trim().toLowerCase();
+
+if(pass=="yasemin"){
+document.getElementById("login").style.display="none";
+document.getElementById("content").style.display="block";
+createHearts();
+}else{
+alert("Kalbin doğru ismi bekliyor... ❤️");
+}
+
+}
+
+function createHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"❤️":"🌸";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),9000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>
